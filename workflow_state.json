@@ -1,0 +1,53 @@
+{
+  "workflow_id": "code_review_system",
+  "created_at": "2026-02-11T00:00:00Z",
+  "agents": [
+    {
+      "agent_id": "698c829e29654a932fc7fee6",
+      "agent_name": "Code Review Agent",
+      "agent_type": "single",
+      "provider": "openai",
+      "model": "gpt-4o",
+      "temperature": 0.2,
+      "top_p": 1,
+      "description": "Analyzes uploaded code for quality, security vulnerabilities, performance issues, best practices violations, potential bugs, and documentation gaps. Provides categorized feedback with severity ratings and actionable improvement suggestions with code examples.",
+      "tools": [],
+      "response_schema_file": "response_schemas/code_review_agent_response.json"
+    }
+  ],
+  "knowledge_bases": [],
+  "schedules": [],
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "code_review_agent",
+        "type": "Agent",
+        "label": "Code Review Agent",
+        "nodeCategory": "agent",
+        "agent_id": "698c829e29654a932fc7fee6"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Review Results",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "code_review_agent"
+      },
+      {
+        "source": "code_review_agent",
+        "target": "output_node"
+      }
+    ]
+  }
+}

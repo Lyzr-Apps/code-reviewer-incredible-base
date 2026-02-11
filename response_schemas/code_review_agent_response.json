@@ -1,0 +1,156 @@
+{
+  "agent_name": "Code Review Agent",
+  "agent_id": "698c829e29654a932fc7fee6",
+  "agent_purpose": "Analyzes code for quality, security, performance, best practices, bugs, and documentation issues",
+  "description": "Review this JavaScript code:\n```javascript\nfunction calculateTotal(items) {\n    var total = 0;\n    for (var i = 0; i < items.length; i++) {\n        total = total + items[i].price;\n    }\n    return total;\n}\n```",
+  "response_schema": {
+    "summary": {
+      "total_issues": "number",
+      "critical": "number",
+      "high": "number",
+      "medium": "number",
+      "low": "number"
+    },
+    "categories": {
+      "quality": [
+        {
+          "severity": "string",
+          "title": "string",
+          "file": "string",
+          "line": "number",
+          "description": "string",
+          "code_snippet": "string",
+          "suggestion": "string"
+        }
+      ],
+      "security": [
+        "any"
+      ],
+      "performance": [
+        "any"
+      ],
+      "best_practices": [
+        {
+          "severity": "string",
+          "title": "string",
+          "file": "string",
+          "line": "number",
+          "description": "string",
+          "code_snippet": "string",
+          "suggestion": "string"
+        }
+      ],
+      "bugs": [
+        "any"
+      ],
+      "documentation": [
+        {
+          "severity": "string",
+          "title": "string",
+          "file": "string",
+          "line": "number",
+          "description": "string",
+          "code_snippet": "string",
+          "suggestion": "string"
+        }
+      ]
+    }
+  },
+  "example_response": {
+    "summary": {
+      "total_issues": 4,
+      "critical": 0,
+      "high": 0,
+      "medium": 2,
+      "low": 2
+    },
+    "categories": {
+      "quality": [
+        {
+          "severity": "medium",
+          "title": "Function does not adhere to Single Responsibility Principle",
+          "file": "script.py",
+          "line": 1,
+          "description": "The function `process_data` performs both printing and returning the length of data, violating the SRP which suggests a function should have one reason to change.",
+          "code_snippet": "def process_data(data):\n    for item in data:\n        print(item)\n    return len(data)",
+          "suggestion": "Separate the responsibilities into two functions, one for printing and one for calculating length:\n```python\ndef print_data(data):\n    for item in data:\n        print(item)\n\ndef data_length(data):\n    return len(data)\n```\n"
+        }
+      ],
+      "security": [],
+      "performance": [],
+      "best_practices": [
+        {
+          "severity": "low",
+          "title": "Use of print statements",
+          "file": "script.py",
+          "line": 2,
+          "description": "Using `print` statements is not recommended for production code as it is not configurable and can lead to performance issues.",
+          "code_snippet": "print(item)",
+          "suggestion": "Consider using a logging framework to manage output:\n```python\nimport logging\nlogging.basicConfig(level=logging.INFO)\nlogger = logging.getLogger(__name__)\n\nfor item in data:\n    logger.info(item)\n```"
+        }
+      ],
+      "bugs": [],
+      "documentation": [
+        {
+          "severity": "medium",
+          "title": "Lack of function documentation",
+          "file": "script.py",
+          "line": 1,
+          "description": "The `process_data` function lacks a docstring explaining its purpose, parameters, and return value.",
+          "code_snippet": "def process_data(data):",
+          "suggestion": "Add a docstring to describe the function:\n```python\ndef process_data(data):\n    '''\n    Processes the data by printing each item and returns the total number of items.\n    Args:\n        data (list): A list of items to process.\n    Returns:\n        int: The number of items in the list.\n    '''\n```"
+        }
+      ]
+    }
+  },
+  "actual_test_response": {
+    "summary": {
+      "total_issues": 4,
+      "critical": 0,
+      "high": 0,
+      "medium": 2,
+      "low": 2
+    },
+    "categories": {
+      "quality": [
+        {
+          "severity": "medium",
+          "title": "Function does not adhere to Single Responsibility Principle",
+          "file": "script.py",
+          "line": 1,
+          "description": "The function `process_data` performs both printing and returning the length of data, violating the SRP which suggests a function should have one reason to change.",
+          "code_snippet": "def process_data(data):\n    for item in data:\n        print(item)\n    return len(data)",
+          "suggestion": "Separate the responsibilities into two functions, one for printing and one for calculating length:\n```python\ndef print_data(data):\n    for item in data:\n        print(item)\n\ndef data_length(data):\n    return len(data)\n```\n"
+        }
+      ],
+      "security": [],
+      "performance": [],
+      "best_practices": [
+        {
+          "severity": "low",
+          "title": "Use of print statements",
+          "file": "script.py",
+          "line": 2,
+          "description": "Using `print` statements is not recommended for production code as it is not configurable and can lead to performance issues.",
+          "code_snippet": "print(item)",
+          "suggestion": "Consider using a logging framework to manage output:\n```python\nimport logging\nlogging.basicConfig(level=logging.INFO)\nlogger = logging.getLogger(__name__)\n\nfor item in data:\n    logger.info(item)\n```"
+        }
+      ],
+      "bugs": [],
+      "documentation": [
+        {
+          "severity": "medium",
+          "title": "Lack of function documentation",
+          "file": "script.py",
+          "line": 1,
+          "description": "The `process_data` function lacks a docstring explaining its purpose, parameters, and return value.",
+          "code_snippet": "def process_data(data):",
+          "suggestion": "Add a docstring to describe the function:\n```python\ndef process_data(data):\n    '''\n    Processes the data by printing each item and returns the total number of items.\n    Args:\n        data (list): A list of items to process.\n    Returns:\n        int: The number of items in the list.\n    '''\n```"
+        }
+      ]
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-11T13:24:04.611228",
+  "test_message_used": "Hello, provide a sample response"
+}
